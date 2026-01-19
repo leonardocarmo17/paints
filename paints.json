@@ -1,0 +1,210 @@
+{
+    "paints": [
+        {
+            "name": "Mirage",
+            "protection": [
+                "35% Firebird",
+                "22% Smoky",
+                "20% Thunder",
+                "23% Vulcan"
+            ],
+            "url": "https://wiki.pro-tanki.com/en/images/6/64/Coloring_mirage.png"
+        },
+        {
+            "name": "Africa",
+            "protection": [
+                "20% Hammer",
+                "30% Vulcan",
+                "25% Thunder",
+                "25% Twins"
+            ],
+            "url": "https://wiki.pro-tanki.com/en/images/8/81/Africa_paint.png"
+        },
+        {
+            "name": "Picasso",
+            "protection": [
+                "20% Freeze",
+                "20% Thunder",
+                "27% Railgun",
+                "33% Shaft"
+            ],
+            "url": "https://wiki.pro-tanki.com/en/images/f/f7/Picasso_paint.png"
+        },
+        {
+            "name": "Jade",
+            "protection": [
+                "15% Hammer",
+                "24% Smoky",
+                "11% Thunder",
+                "50% Shaft"
+            ],
+            "url": "https://wiki.pro-tanki.com/en/images/3/35/Jade_paint.png"
+        },
+        {
+            "name": "Tiger",
+            "protection": [
+                "47% Tiger",
+                "35% Firebird",
+                "18% Railgun"
+            ],
+            "url": "https://wiki.pro-tanki.com/en/images/5/5a/Tiger_paint.png"
+        },
+        {
+            "name": "Taiga",
+            "protection": [
+                "35% Isida",
+                "24% Firebird",
+                "17% Twins",
+                "24% Rico"
+            ],
+            "url": "https://wiki.pro-tanki.com/en/images/3/31/Taiga_paint.png"
+        },
+        {
+            "name": "Clay",
+            "protection": [
+                "50% Rico",
+                "20% Thunder",
+                "30% Railgun"
+            ],
+            "url": "https://wiki.pro-tanki.com/en/images/2/2d/Clay_paint.png"
+        },
+        {
+            "name": "Raccoon",
+            "protection": [
+                "33% Hammer",
+                "27% Vulcan",
+                "19% Isida",
+                "21% Railgun"
+            ],
+            "url": "https://wiki.pro-tanki.com/en/images/7/71/Raccoon_paint.png"
+        },
+        {
+            "name": "Nano",
+            "protection": [
+                "35% Hammer",
+                "32% Rico",
+                "22% Smoky",
+                "11% Firebird"
+            ],
+            "url": "https://wiki.pro-tanki.com/en/images/1/15/Nano_paint.png"
+        },
+        {
+            "name": "Inferno",
+            "protection": [
+                "36% Firebird",
+                "50% Freeze",
+                "14% Twins"
+            ],
+            "url": "https://wiki.pro-tanki.com/en/images/8/89/Inferno_paint.png"
+        },
+        {
+            "name": "Emerald",
+            "protection": [
+                "50% Thunder",
+                "35% Twins",
+                "15% Railgun"
+            ],
+            "url": "https://wiki.pro-tanki.com/en/images/a/a2/Emerald_paint.png"
+        },
+        {
+            "name": "Irbis",
+            "protection": [
+                "27% Freeze",
+                "50% Isida",
+                "23% Rico"
+            ],
+            "url": "https://wiki.pro-tanki.com/en/images/5/55/Irbis_paint.png"
+        },
+        {
+            "name": "Graffiti",
+            "protection": [
+                "25% Shaft",
+                "25% Twins",
+                "50% Vulcan"
+            ],
+            "url": "https://wiki.pro-tanki.com/en/images/5/55/Graffiti_paint.png"
+        },
+        {
+            "name": "Mars",
+            "protection": [
+                "30% Firebird",
+                "50% Hammer",
+                "20% Isida"
+            ],
+            "url": "https://wiki.pro-tanki.com/en/images/3/36/Mars_paint.png"
+        },
+        {
+            "name": "Rock",
+            "protection": [
+                "28% Isida",
+                "12% Freeze",
+                "50% Twins",
+                "10% Hammer"
+            ],
+            "url": "https://wiki.pro-tanki.com/en/images/7/76/Rock_paint.png"
+        },
+        {
+            "name": "Hive",
+            "protection": [
+                "42% Vulcan",
+                "26% Freeze",
+                "32% Rico"
+            ],
+            "url": "https://wiki.pro-tanki.com/en/images/d/d2/Hive_paint.png"
+        },
+        {
+            "name": "Zeus",
+            "protection": [
+                "25% Smoky",
+                "25% Freeze",
+                "50% Firebird"
+            ],
+            "url": "https://wiki.pro-tanki.com/en/images/f/f5/Zeus_paint.png"
+        },
+        {
+            "name": "Needle",
+            "protection": [
+                "22% Rico",
+                "50% Smoky",
+                "28% Shaft"
+            ],
+            "url": "https://wiki.pro-tanki.com/en/images/a/a3/Needle_paint.png"
+        },
+        {
+            "name": "Spark",
+            "protection": [
+                "30% Firebird",
+                "18% Twins",
+                "42% Rico"
+            ],
+            "url": "https://wiki.pro-tanki.com/en/images/3/30/Spark_paint.png"
+        },
+        {
+            "name": "Rustle",
+            "protection": [
+                "40% Thunder",
+                "15% Isida",
+                "30% Freeze"
+            ],
+            "url": "https://wiki.pro-tanki.com/en/images/2/2d/Rustle_paint.png"
+        },
+        {
+            "name": "Blacksmith",
+            "protection": [
+                "40% Vulcan",
+                "18% Railgun",
+                "26% Shaft"
+            ],
+            "url": "https://wiki.pro-tanki.com/en/images/9/9f/Blacksmith_paint.png"
+        },
+        {
+            "name": "Hohloma",
+            "protection": [
+                "22% Freeze",
+                "30% Rico",
+                "22% Smoky"
+            ],
+            "url": "https://wiki.pro-tanki.com/en/images/a/a4/Hohloma_paint.png"
+        }
+    ]
+}

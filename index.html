@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pro Tanki - Pinturas</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 350px;
+            gap: 20px;
+        }
+
+        .gallery-section {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+            gap: 12px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .paint-icon {
+            cursor: pointer;
+        }
+
+        .paint-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .info-panel {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+            max-height: calc(100vh - 100px);
+            overflow-y: auto;
+            position: sticky;
+            top: 20px;
+        }
+
+        .info-panel h2 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        .selected-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .paint-info {
+            background: #f9f9f9;
+            border-left: 4px solid #667eea;
+            padding: 12px;
+            border-radius: 5px;
+        }
+
+        .paint-name {
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 8px;
+            font-size: 0.95em;
+        }
+
+        .paint-protections {
+            font-size: 0.85em;
+            color: #666;
+        }
+
+        .protection-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 4px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .protection-item:last-child {
+            border-bottom: none;
+        }
+
+        .protection-weapon {
+            font-weight: 500;
+            color: #555;
+        }
+
+        .protection-percentage {
+            background: #667eea;
+            color: white;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 0.8em;
+            font-weight: bold;
+        }
+
+        .empty-message {
+            text-align: center;
+            color: #999;
+            padding: 20px;
+            font-size: 0.9em;
+        }
+
+        .clear-button {
+            margin-top: 15px;
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.2s ease;
+            width: 100%;
+        }
+
+        .clear-button:hover {
+            background: #ff5252;
+        }
+
+        .clear-button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+
+        .loading {
+            text-align: center;
+            color: white;
+            font-size: 1.2em;
+            grid-column: 1 / -1;
+        }
+
+        .error {
+            text-align: center;
+            color: #ff6b6b;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            grid-column: 1 / -1;
+        }
+
+        .selection-count {
+            background: #667eea;
+            color: white;
+            padding: 8px 12px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .turrets-section {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+
+        .turrets-title {
+            color: white;
+            font-size: 0.9em;
+            font-weight: bold;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .turrets-list {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            align-items: flex-start;
+            padding-bottom: 5px;
+        }
+
+        .turret-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .turret-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 6px;
+            overflow: visible;
+            box-shadow: 0 3px 6px rgba(0, 0, 0, 0.2);
+            transition: all 0.2s ease;
+            cursor: pointer;
+            background: #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid transparent;
+        }
+
+        .turret-icon:hover {
+            transform: scale(1.1);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        .turret-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 4px;
+        }
+
+        .protection-badges {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+            align-items: center;
+            min-height: 0;
+            max-width: 80px;
+            margin-top: 4px;
+        }
+
+        .turret-protection {
+            color: white;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 0.75em;
+            font-weight: bold;
+            text-align: center;
+            white-space: nowrap;
+            display: none;
+        }
+
+        .turret-protection.color-1 {
+            background: #4CAF50;
+        }
+
+        .turret-protection.color-2 {
+            background: #2196F3;
+        }
+
+        .turret-protection.color-3 {
+            background: #FF9800;
+        }
+
+        .turret-protection.color-4 {
+            background: #E91E63;
+        }
+
+        .turret-protection.color-5 {
+            background: #9C27B0;
+        }
+
+        .turret-protection.color-6 {
+            background: #00BCD4;
+        }
+
+        .turret-protection.color-7 {
+            background: #8BC34A;
+        }
+
+        .turret-protection.color-8 {
+            background: #673AB7;
+        }
+
+        .turret-protection.active {
+            display: block;
+        }
+
+        @media (max-width: 768px) {
+            .gallery {
+                grid-template-columns: repeat(auto-fill, minmax(60px, 1fr));
+                gap: 10px;
+            }
+
+            .paint-icon {
+                width: 60px;
+                height: 60px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="gallery-section">
+            <div class="turrets-section">
+                <div class="turrets-title">Torretas</div>
+                <div id="turretsList" class="turrets-list">
+                    <div class="empty-message">Carregando torretas...</div>
+                </div>
+            </div>
+
+            <div id="gallery" class="gallery">
+                <div class="loading">Carregando pinturas...</div>
+            </div>
+        </div>
+
+        <div class="info-panel">
+            <h2>Proteções</h2>
+            <div class="selection-count" id="selectionCount">0 selecionadas</div>
+            <div id="selectedInfo" class="selected-list">
+                <div class="empty-message">Clique nas pinturas para ver as proteções</div>
+            </div>
+            <button class="clear-button" id="clearButton" disabled>Limpar Seleção</button>
+        </div>
+    </div>
+
+    <script>
+        let allPaints = [];
+        let selectedPaints = new Set();
+        let allTurrets = [];
+
+        async function loadTurrets() {
+            try {
+                const response = await fetch('/api/turrets');
+                const data = await response.json();
+                allTurrets = data.turrets || [];
+                displayTurrets(data.turrets || []);
+            } catch (error) {
+                console.error('Erro ao carregar torretas:', error);
+                document.getElementById('turretsList').innerHTML = '<div class="empty-message">Torretas não disponíveis</div>';
+            }
+        }
+
+        function displayTurrets(turrets) {
+            const turretsList = document.getElementById('turretsList');
+            turretsList.innerHTML = '';
+
+            if (turrets.length === 0) {
+                turretsList.innerHTML = '<div class="empty-message">Nenhuma torreta disponível</div>';
+                return;
+            }
+
+            turrets.forEach((turret, index) => {
+                const wrapper = document.createElement('div');
+                wrapper.className = 'turret-wrapper';
+
+                const icon = document.createElement('div');
+                icon.className = 'turret-icon';
+                icon.title = turret.name || 'Torreta';
+                icon.dataset.turretIndex = index;
+                icon.dataset.turretName = turret.name;
+
+                if (turret.url && turret.url.trim()) {
+                    icon.innerHTML = `<img src="${turret.url}" alt="${turret.name}" onerror="this.style.display='none'">`;
+                }
+
+                // Adicionar container de badges
+                const badgesContainer = document.createElement('div');
+                badgesContainer.className = 'protection-badges';
+                badgesContainer.dataset.turretName = turret.name;
+
+                wrapper.appendChild(icon);
+                wrapper.appendChild(badgesContainer);
+                turretsList.appendChild(wrapper);
+            });
+        }
+
+        async function loadPaints() {
+            try {
+                const response = await fetch('/api/paints');
+                const data = await response.json();
+                allPaints = data.paints;
+                displayPaints(data.paints);
+            } catch (error) {
+                console.error('Erro ao carregar pinturas:', error);
+                document.getElementById('gallery').innerHTML = `
+                    <div class="error">
+                        <h2>Erro ao carregar pinturas</h2>
+                        <p>${error.message}</p>
+                    </div>
+                `;
+            }
+        }
+
+        function displayPaints(paints) {
+            const gallery = document.getElementById('gallery');
+            gallery.innerHTML = '';
+
+            paints.forEach((paint, index) => {
+                const icon = document.createElement('div');
+                icon.className = 'paint-icon';
+                icon.title = paint.name;
+                icon.dataset.index = index;
+
+                if (paint.url && paint.url.trim()) {
+                    icon.innerHTML = `<img src="${paint.url}" alt="${paint.name}" onerror="this.style.display='none'">`;
+                }
+
+                icon.addEventListener('click', () => togglePaint(index));
+                gallery.appendChild(icon);
+            });
+        }
+
+        function togglePaint(index) {
+            if (selectedPaints.has(index)) {
+                selectedPaints.delete(index);
+            } else {
+                selectedPaints.add(index);
+            }
+
+            updateUI();
+        }
+
+        function updateUI() {
+            // Atualizar ícones
+            document.querySelectorAll('.paint-icon').forEach((icon, index) => {
+                if (selectedPaints.has(index)) {
+                    icon.classList.add('selected');
+                } else {
+                    icon.classList.remove('selected');
+                }
+            });
+
+            // Atualizar painel de informações
+            updateInfoPanel();
+
+            // Atualizar proteções das torretas
+            updateTurretsProtections();
+
+            // Atualizar botão
+            document.getElementById('clearButton').disabled = selectedPaints.size === 0;
+        }
+
+        function updateTurretsProtections() {
+            // Limpar todas as proteções primeiro
+            document.querySelectorAll('.protection-badges').forEach(badgesContainer => {
+                badgesContainer.innerHTML = '';
+            });
+
+            if (selectedPaints.size === 0) return;
+
+            // Coletar todas as proteções das pinturas selecionadas
+            const protectionsByWeapon = {};
+            
+            Array.from(selectedPaints).forEach(paintIndex => {
+                const paint = allPaints[paintIndex];
+                if (paint.protection && Array.isArray(paint.protection)) {
+                    paint.protection.forEach(prot => {
+                        const parts = prot.split('%');
+                        const percentage = parseInt(parts[0].trim());
+                        const weapon = parts[1].trim();
+                        
+                        if (!protectionsByWeapon[weapon]) {
+                            protectionsByWeapon[weapon] = [];
+                        }
+                        protectionsByWeapon[weapon].push(percentage);
+                    });
+                }
+            });
+
+            // Atualizar cada container de badges com as proteções
+            document.querySelectorAll('.protection-badges').forEach((badgesContainer, containerIndex) => {
+                const turretName = badgesContainer.dataset.turretName;
+                if (protectionsByWeapon[turretName]) {
+                    const percentages = protectionsByWeapon[turretName];
+                    
+                    // Criar um badge para cada proteção
+                    percentages.forEach((percentage, index) => {
+                        const badge = document.createElement('div');
+                        badge.className = 'turret-protection active';
+                        const colorClass = 'color-' + ((index % 8) + 1);
+                        badge.classList.add(colorClass);
+                        badge.textContent = percentage + '%';
+                        badgesContainer.appendChild(badge);
+                    });
+                }
+            });
+        }
+
+        function updateInfoPanel() {
+            const infoDiv = document.getElementById('selectedInfo');
+            const countDiv = document.getElementById('selectionCount');
+
+            if (selectedPaints.size === 0) {
+                infoDiv.innerHTML = '<div class="empty-message">Clique nas pinturas para ver as proteções</div>';
+                countDiv.textContent = '0 selecionadas';
+                return;
+            }
+
+            countDiv.textContent = `${selectedPaints.size} selecionada${selectedPaints.size > 1 ? 's' : ''}`;
+
+            let html = '';
+            const sortedIndices = Array.from(selectedPaints).sort((a, b) => a - b);
+
+            sortedIndices.forEach(index => {
+                const paint = allPaints[index];
+                let protectionsHTML = '';
+
+                if (paint.protection && Array.isArray(paint.protection)) {
+                    protectionsHTML = paint.protection.map(prot => {
+                        const parts = prot.split('%');
+                        const percentage = parts[0].trim() + '%';
+                        const weapon = parts[1].trim();
+
+                        return `
+                            <div class="protection-item">
+                                <span class="protection-weapon">${weapon}</span>
+                                <span class="protection-percentage">${percentage}</span>
+                            </div>
+                        `;
+                    }).join('');
+                }
+
+                html += `
+                    <div class="paint-info">
+                        <div class="paint-name">${paint.name}</div>
+                        <div class="paint-protections">
+                            ${protectionsHTML}
+                        </div>
+                    </div>
+                `;
+            });
+
+            infoDiv.innerHTML = html;
+        }
+
+        function clearSelection() {
+            selectedPaints.clear();
+            updateUI();
+        }
+
+        document.getElementById('clearButton').addEventListener('click', clearSelection);
+
+        // Carregar pinturas e torretas ao abrir a página
+        window.addEventListener('load', () => {
+            loadTurrets();
+            loadPaints();
+        });
+    </script>
+</body>
+</html>

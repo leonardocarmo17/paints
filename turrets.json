@@ -1,0 +1,48 @@
+{
+    "turrets": [
+        {
+            "name": "Railgun",
+            "url": "https://wiki.pro-tanki.com/en/images/d/d1/Railgun_m3.png"
+        },
+        {
+            "name": "Thunder",
+            "url": "https://wiki.pro-tanki.com/en/images/3/34/Thunder_m3.png"
+        },
+        {
+            "name": "Vulcan",
+            "url": "https://wiki.pro-tanki.com/en/images/9/9c/Vulcan_m3.png"
+        },
+        {
+            "name": "Isida",
+            "url": "https://wiki.pro-tanki.com/en/images/c/c6/Isida_m3.png"
+        },
+        {
+            "name": "Rico",
+            "url": "https://wiki.pro-tanki.com/en/images/7/7d/Ricochet_m3.png"
+        },
+        {
+            "name": "Twins",
+            "url": "https://wiki.pro-tanki.com/en/images/f/fd/Twins_m3.png"
+        },
+        {
+            "name": "Freeze",
+            "url": "https://wiki.pro-tanki.com/en/images/7/7c/Freeze3.png"
+        },
+        {
+            "name": "Firebird",
+            "url": "https://wiki.pro-tanki.com/en/images/b/b2/Firebird3.png"
+        },
+        {
+            "name": "Smoky",
+            "url": "https://wiki.pro-tanki.com/en/images/e/e5/Smoky_m3.png"
+        },
+        {
+            "name": "Hammer",
+            "url": "https://wiki.pro-tanki.com/en/images/1/18/Hammer_m3.png"
+        },
+        {
+            "name": "Shaft",
+            "url": "https://wiki.pro-tanki.com/en/images/a/ad/Shaft_m3.png"
+        }
+    ]
+}
